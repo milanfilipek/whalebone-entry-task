@@ -43,3 +43,16 @@ func listDevicesHandler(s *Store) echo.HandlerFunc {
         return c.JSON(http.StatusOK, list)
     }
 }
+
+func listDeviceByIdHandler(s *Store) echo.HandlerFunc {
+    return func(c echo.Context) error {
+        id := c.Param("id")
+
+        device, err := s.ListDeviceById(id)
+        if err != nil {
+            return c.JSON(http.StatusInternalServerError, map[string]string{"error": "failed to fetch device with id " + id})
+        }
+
+        return c.JSON(http.StatusOK, device)
+    }
+}

@@ -100,3 +100,28 @@ func (s *Store) ListDevices() ([]Device, error) {
 
     return out, nil
 }
+
+func (s *Store) ListDeviceById(id string) (*Device, error) {
+    query := `
+        SELECT d.id, d.hostname, d.device_type, d.os_type,
+               o.id, o.first_name, o.last_name
+        FROM devices d
+        JOIN owners o ON o.id = d.owner_id
+        WHERE d.id = $1
+    `
+    row := s.db.QueryRow(query, id)
+
+    var device Device
+    var owner Owner
+
+    err := row.Scan(
+        &device.ID, &device.Hostname, &device.DeviceType, &device.OSType,
+        &owner.ID, &owner.FirstName, &owner.LastName,
+    )
+    if err != nil {
+        return nil, err
+    }
+
+    device.Owner = owner
+    return &device, nil
+}

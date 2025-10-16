@@ -39,6 +39,7 @@ func main() {
 
     e.POST("/devices", createDeviceHandler(store))
     e.GET("/devices", listDevicesHandler(store))
+    e.GET("/devices/:id", listDeviceByIdHandler(store))
 
     addr := getEnv("LISTEN_ADDR", ":8080")
     log.Printf("listening on %s", addr)
